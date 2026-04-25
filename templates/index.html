@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Emotion Detector</title>
+</head>
+<body>
+    <h1>Emotion Detector</h1>
+    <p>Enter text for emotion analysis:</p>
+    <input type="text" id="textToAnalyze" />
+    <button onclick="analyze()">Analyze</button>
+    <div id="system_response"></div>
+    <script>
+        function analyze() {
+            var text = document.getElementById('textToAnalyze').value;
+            fetch('/emotionDetector?textToAnalyze=' + text)
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('system_response').innerHTML = data;
+                });
+        }
+    </script>
+</body>
+</html>
